@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {FlatList, View} from 'react-native';
-import {Card, List, ProgressBar, Text} from 'react-native-paper';
+import {Card, List, ProgressBar, Text, useTheme} from 'react-native-paper';
 import {useAuth} from '@state/auth/AuthContext';
 import {AcademiaApi} from '@api/client';
 
@@ -16,6 +16,7 @@ type AttendanceItem = {
 };
 
 export default function AttendanceScreen(): React.JSX.Element {
+  const theme = useTheme();
   const {cookies} = useAuth();
   const [items, setItems] = useState<AttendanceItem[]>([]);
 
@@ -37,7 +38,7 @@ export default function AttendanceScreen(): React.JSX.Element {
       renderItem={({item}) => {
         const pct = Number(String(item.courseAttendance).replace('%', '')) / 100;
         return (
-          <Card>
+          <Card style={{borderRadius: 16}}>
             <Card.Title title={`${item.courseCode} • ${item.courseTitle}`} subtitle={`${item.courseCategory} • ${item.courseSlot}`} />
             <Card.Content>
               <View style={{gap: 8}}>
@@ -45,7 +46,10 @@ export default function AttendanceScreen(): React.JSX.Element {
                 <Text>
                   Conducted: {item.courseConducted} • Absent: {item.courseAbsent}
                 </Text>
-                <ProgressBar progress={Number.isFinite(pct) ? pct : 0} />
+                <ProgressBar
+                  progress={Number.isFinite(pct) ? pct : 0}
+                  color={pct >= 0.85 ? theme.colors.primary : pct >= 0.75 ? theme.colors.secondary : theme.colors.error}
+                />
                 <Text variant="labelLarge">{item.courseAttendance}</Text>
               </View>
             </Card.Content>

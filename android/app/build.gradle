@@ -120,6 +120,17 @@ dependencies {
     } else {
         implementation jscFlavor
     }
+
+    constraints {
+        implementation('androidx.core:core') {
+            version { strictly '1.12.0' }
+            because 'Keep within compileSdk 34 / AGP 8.2 supported range'
+        }
+        implementation('androidx.core:core-ktx') {
+            version { strictly '1.12.0' }
+            because 'Keep within compileSdk 34 / AGP 8.2 supported range'
+        }
+    }
 }
 
 apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesAppBuildGradle(project)

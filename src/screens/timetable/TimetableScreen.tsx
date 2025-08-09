@@ -36,7 +36,7 @@ export default function TimetableScreen(): React.JSX.Element {
       data={days}
       keyExtractor={(it, idx) => `${it.dayOrder}-${idx}`}
       renderItem={({item}) => (
-        <Card>
+        <Card style={{borderRadius: 16}}>
           <Card.Title title={`Day Order ${item.dayOrder}`} />
           <Card.Content>
             {item.class.map((cls, i) => (

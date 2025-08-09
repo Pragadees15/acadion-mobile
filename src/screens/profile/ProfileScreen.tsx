@@ -7,7 +7,7 @@ export default function ProfileScreen(): React.JSX.Element {
   const {logout} = useAuth();
   return (
     <ScrollView contentContainerStyle={{padding: 16, gap: 16}}>
-      <Card>
+      <Card style={{borderRadius: 16}}>
         <Card.Title title="Account" subtitle="Settings" />
         <List.Section>
           <List.Item title="Appearance" left={p => <List.Icon {...p} icon="theme-light-dark" />} />

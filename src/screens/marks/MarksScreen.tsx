@@ -29,7 +29,7 @@ export default function MarksScreen(): React.JSX.Element {
       data={items}
       keyExtractor={(it, idx) => `${it.course}-${idx}`}
       renderItem={({item}) => (
-        <Card>
+        <Card style={{borderRadius: 16}}>
           <Card.Title title={item.course} subtitle={item.category} />
           <Card.Content>
             {item.marks.map((m, i) => (

@@ -1,8 +1,8 @@
 import React from 'react';
-import {NavigationContainer, DefaultTheme, DarkTheme} from '@react-navigation/native';
+import {NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import {Provider as PaperProvider, MD3DarkTheme, MD3LightTheme} from 'react-native-paper';
+import {Provider as PaperProvider, useTheme} from 'react-native-paper';
 import {useColorScheme} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
@@ -16,15 +16,22 @@ import ProfileScreen from './src/screens/profile/ProfileScreen';
 
 // Context
 import {AuthProvider, useAuth} from './src/state/auth/AuthContext';
+import {darkTheme, lightTheme, getNavigationTheme} from '@theme';
 
 const Stack = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
 
 function AppTabs(): React.JSX.Element {
+  const theme = useTheme();
   return (
     <Tabs.Navigator
       screenOptions={({route}) => ({
         headerShown: false,
+        tabBarShowLabel: true,
+        tabBarLabelStyle: {fontSize: 12, marginBottom: 2},
+        tabBarStyle: {height: 60},
+        tabBarActiveTintColor: theme.colors.primary,
+        tabBarInactiveTintColor: theme.colors.onSurfaceDisabled,
         tabBarIcon: ({color, size}) => {
           const nameMap: Record<string, string> = {
             Dashboard: 'view-dashboard-outline',
@@ -62,8 +69,8 @@ function RootNavigator(): React.JSX.Element {
 function App(): React.JSX.Element {
   const scheme = useColorScheme();
   const isDark = scheme === 'dark';
-  const paperTheme = isDark ? MD3DarkTheme : MD3LightTheme;
-  const navTheme = isDark ? DarkTheme : DefaultTheme;
+  const paperTheme = isDark ? darkTheme : lightTheme;
+  const navTheme = getNavigationTheme(paperTheme);
 
   return (
     <PaperProvider theme={paperTheme}>

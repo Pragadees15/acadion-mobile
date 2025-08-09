@@ -21,11 +21,12 @@ export default function LoginScreen(): React.JSX.Element {
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       style={{flex: 1, padding: 16, justifyContent: 'center'}}>
-      <Card mode="elevated">
+      <Card mode="elevated" style={{borderRadius: 16}}>
         <Card.Title title="SRM Academia" subtitle="Sign in to continue" />
         <Card.Content>
-          <View style={{gap: 12}}>
+          <View style={{gap: 16}}>
             <TextInput
+              mode="outlined"
               label="Registration Number"
               value={username}
               onChangeText={setUsername}
@@ -35,6 +36,7 @@ export default function LoginScreen(): React.JSX.Element {
               left={<TextInput.Icon icon="account" />}
             />
             <TextInput
+              mode="outlined"
               label="Password"
               value={password}
               onChangeText={setPassword}
