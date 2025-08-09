@@ -102,6 +102,13 @@ android {
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
+
+    packagingOptions {
+        pickFirsts += [
+                'lib/**/libhermes-inspector.so',
+                'lib/**/libc++_shared.so'
+        ]
+    }
 }
 
 dependencies {
