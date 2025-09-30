@@ -1,3 +1,67 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Logs
+*.log
+logs/
+metro-*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+
+# Editors/IDE
+.vscode/
+.idea/
+*.iml
+
+# React Native / Metro / Watchman
+.watchmanconfig
+*.pack
+*.hprof
+
+# Coverage
+coverage/
+
+# Android
+android/.gradle/
+android/.idea/
+android/local.properties
+android/build/
+android/app/build/
+android/app/*.keystore
+android/app/debug.keystore
+android/app/release.keystore
+android/link-assets-manifest.json
+
+# Android bundles generated at build time
+android/app/src/main/assets/index.android.bundle
+android/app/src/main/assets/index.android.bundle.meta
+
+# iOS
+ios/Pods/
+ios/build/
+ios/DerivedData/
+ios/**/xcuserdata/
+ios/link-assets-manifest.json
+
+# Xcode
+*.xcuserstate
+*.xcscmblueprint
+
+# Misc tool artifacts
+*.orig
+*.rej
+*.tmp
+
 # OSX
 #
 .DS_Store
@@ -39,6 +103,10 @@ local.properties
 node_modules/
 npm-debug.log
 yarn-error.log
+
+# Eclipse/Java IDE configurations (auto-generated)
+node_modules/**/.settings/
+eclipse-buildship-template.prefs
 
 # fastlane
 #

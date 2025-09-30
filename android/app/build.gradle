@@ -82,6 +82,15 @@ android {
         versionCode 1
         versionName "1.0"
     }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
     signingConfigs {
         debug {
             storeFile file('debug.keystore')
@@ -103,12 +112,21 @@ android {
         }
     }
 
-    packagingOptions {
-        pickFirsts += [
-                'lib/**/libhermes-inspector.so',
-                'lib/**/libc++_shared.so'
-        ]
+    packaging {
+        jniLibs {
+            pickFirsts += [
+                    'lib/**/libhermes-inspector.so',
+                    'lib/**/libc++_shared.so'
+            ]
+        }
     }
+}
+
+repositories {
+    mavenCentral()
+    google()
+    maven { url "$rootDir/../node_modules/react-native-background-fetch/android/libs" }
+    maven { url "$rootDir/../node_modules/@notifee/react-native/android/libs" }
 }
 
 dependencies {
@@ -121,16 +139,7 @@ dependencies {
         implementation jscFlavor
     }
 
-    constraints {
-        implementation('androidx.core:core') {
-            version { strictly '1.12.0' }
-            because 'Keep within compileSdk 34 / AGP 8.2 supported range'
-        }
-        implementation('androidx.core:core-ktx') {
-            version { strictly '1.12.0' }
-            because 'Keep within compileSdk 34 / AGP 8.2 supported range'
-        }
-    }
+    // Keep constraints minimal; rely on root resolutionStrategy
 }
 
 apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesAppBuildGradle(project)

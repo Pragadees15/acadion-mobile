@@ -1,8 +1,8 @@
 module.exports = {
   project: {
     ios: {
-      automaticPodsInstallation: true
-    }
+      automaticPodsInstallation: true,
+    },
   },
-  assets: ['node_modules/react-native-vector-icons/Fonts']
-}
+  assets: ['node_modules/react-native-vector-icons/Fonts'],
+};

@@ -1,19 +1,10 @@
-import {MD3DarkTheme, MD3LightTheme, MD3Theme} from 'react-native-paper';
-import {DarkTheme as NavDarkTheme, DefaultTheme as NavLightTheme, Theme as NavigationTheme} from '@react-navigation/native';
+import {MD3DarkTheme, MD3Theme} from 'react-native-paper';
+import {DarkTheme as NavDarkTheme, Theme as NavigationTheme} from '@react-navigation/native';
+
+// Export design system constants
+export * from './designSystem';
 
 export type AppTheme = MD3Theme;
-
-export const lightTheme: AppTheme = {
-  ...MD3LightTheme,
-  roundness: 10,
-  colors: {
-    ...MD3LightTheme.colors,
-    primary: '#4E8DF5',
-    secondary: '#7F56D9',
-    background: '#F7F7FB',
-    surface: '#FFFFFF',
-  },
-};
 
 export const darkTheme: AppTheme = {
   ...MD3DarkTheme,
@@ -28,7 +19,8 @@ export const darkTheme: AppTheme = {
 };
 
 export function getNavigationTheme(paperTheme: AppTheme): NavigationTheme {
-  const base = paperTheme.dark ? NavDarkTheme : NavLightTheme;
+  // Always use dark navigation theme to enforce a consistent dark-only UI
+  const base = NavDarkTheme;
   return {
     ...base,
     colors: {

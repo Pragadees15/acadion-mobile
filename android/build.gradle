@@ -1,11 +1,12 @@
 buildscript {
     ext {
-        buildToolsVersion = "34.0.0"
+        buildToolsVersion = "36.0.0"
         minSdkVersion = 23
-        compileSdkVersion = 34
-        targetSdkVersion = 34
+        compileSdkVersion = 36
+        targetSdkVersion = 36
         ndkVersion = "26.1.10909125"
         kotlinVersion = "1.9.24"
+        javaVersion = JavaVersion.VERSION_17
     }
     repositories {
         google()
@@ -20,15 +21,11 @@ buildscript {
 
 apply plugin: "com.facebook.react.rootproject"
 
-// Force AndroidX core libraries to versions compatible with compileSdk 34 / AGP 8.2
-configurations.all { config ->
-    resolutionStrategy.eachDependency { details ->
-        if (details.requested.group == 'androidx.core' &&
-            (details.requested.name == 'core' || details.requested.name == 'core-ktx')) {
-            if (details.requested.version && details.requested.version.startsWith('1.16')) {
-                details.useVersion '1.12.0'
-                details.because 'Stay compatible with compileSdk 34 / AGP 8.2.1'
-            }
-        }
+// Configure Java toolchain for all modules
+allprojects {
+    tasks.withType(JavaCompile).configureEach {
+        options.release = 17
     }
 }
+
+// Keep default dependency versions; override only when strictly necessary
