@@ -23,14 +23,6 @@ Enhance your campus life with a fast, offline-first, and privacy-conscious mobil
     <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=18&pause=1200&color=36BCF7&center=true&vCenter=true&width=720&lines=Fast.+Offline-first.+Privacy-conscious.;Attendance+%7C+Timetable+%7C+Calendar+%7C+Marks" alt="Typing headline" />
   </a>
 </p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=rect&color=0:0C1222,100:1F2A44&height=2" />
-    <img alt="divider" src="https://capsule-render.vercel.app/api?type=rect&color=0:F6F8FA,100:EDEEF0&height=2" />
-  </picture>
-</p>
-
 ---
 
 ## 🧭 Table of Contents
@@ -127,6 +119,8 @@ Enhance your campus life with a fast, offline-first, and privacy-conscious mobil
 
 ## 🚀 Getting Started (Android)
 
+Repository: [`https://github.com/Pragadees15/acadion-mobile`](https://github.com/Pragadees15/acadion-mobile)
+
 Prerequisites:
 - Node.js 18+
 - Yarn or npm
@@ -135,8 +129,8 @@ Prerequisites:
 Clone and install:
 
 ```bash
-git clone <your-repo-url>
-cd acadion
+git clone https://github.com/Pragadees15/acadion-mobile
+cd acadion-mobile
 npm install    # or: yarn
 ```
 
@@ -200,14 +194,40 @@ Reusable components that power the UI:
 
 High-level flow of data and responsibilities:
 
-```mermaid
-flowchart TD
-  UI[UI Screens & Components]\n(React Native) --> Hooks[Custom Hooks]\n(useNetworkState, useUnifiedAttendance)
-  Hooks --> Services[Domain Services]\n(Attendance, Notifications)
-  Services --> API[API Clients]\n(client.ts, optimizedClient.ts)
-  Services --> Storage[Cache & Storage]\n(cache, cacheUtils)
-  UI --> State[Query Provider]\n(react-query style hooks)
-  BG[Background Jobs]\n(attendanceNotifications.ts) --> Services
+```text
+                         ┌───────────────────────────┐
+                         │      UI Screens &         │
+                         │        Components         │
+                         │       (React Native)      │
+                         └─────────────┬─────────────┘
+                                       │
+                                       v
+                         ┌───────────────────────────┐
+                         │       Custom Hooks        │
+                         │ (useNetworkState,         │
+                         │  useUnifiedAttendance)    │
+                         └─────────────┬─────────────┘
+                                       │
+                     ┌─────────────────┴─────────────────┐
+                     v                                   v
+        ┌───────────────────────────┐        ┌───────────────────────────┐
+        │       Query Provider      │<------>│      Domain Services       │
+        │     (TanStack Query)      │        │ (Attendance, Notifications)│
+        └───────────────────────────┘        └─────────────┬─────────────┘
+                                                          │
+                                                          v
+                                         ┌────────────────────────────────┐
+                                         │         API Clients            │
+                                         │  (client.ts, optimizedClient) │
+                                         └────────────────┬───────────────┘
+                                                          │
+                                                          v
+                                         ┌────────────────────────────────┐
+                                         │       Cache & Storage          │
+                                         │      (cache, cacheUtils)       │
+                                         └────────────────────────────────┘
+
+Background Jobs (attendanceNotifications.ts) ─────────────▶ Domain Services
 ```
 
 ---
@@ -270,6 +290,10 @@ This project is licensed under the **MIT License** — see [`LICENSE`](./LICENSE
  
 
 If this project helps you, consider giving it a ⭐ and sharing feedback!
+
+## 🙏 Thanks
+
+Special thanks to [`srm-academia-api`](https://github.com/jackwaghan/srm-academia-api) for powering parts of this app's data layer.
 
 
 <p align="center">
